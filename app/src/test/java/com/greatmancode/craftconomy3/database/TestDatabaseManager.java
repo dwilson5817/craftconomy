@@ -20,20 +20,19 @@ package com.greatmancode.craftconomy3.database;
 
 import com.greatmancode.craftconomy3.Common;
 import com.greatmancode.craftconomy3.TestInitializator;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class TestDatabaseManager {
-	@Before
+	@BeforeEach
 	public void setUp() {
 		new TestInitializator();
 	}
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test

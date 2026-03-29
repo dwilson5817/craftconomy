@@ -21,21 +21,20 @@ package com.greatmancode.craftconomy3.commands;
 import com.greatmancode.craftconomy3.Common;
 import com.greatmancode.craftconomy3.TestInitializator;
 import com.greatmancode.tools.commands.interfaces.CommandExecutor;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestLoadedCommands {
-	@Before
+	@BeforeEach
 	public void setUp() {
 		new TestInitializator();
 	}
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test

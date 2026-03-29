@@ -24,11 +24,11 @@ import com.greatmancode.craftconomy3.TestInitializator;
 import com.greatmancode.craftconomy3.commands.config.ConfigBankPriceCommand;
 import com.greatmancode.craftconomy3.commands.config.ConfigFormatCommand;
 import com.greatmancode.craftconomy3.commands.config.ConfigHoldingsCommand;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestConfigCommands {
 
@@ -37,12 +37,12 @@ public class TestConfigCommands {
     private static final String TEST_ACCOUNT2 = "Testuser31";
     private static final String TEST_ACCOUNT3 = "Testuser32";
     private static final String TEST_ACCOUNT4 = "Testuser34";
-    @Before
+    @BeforeEach
     public void setUp() {
         new TestInitializator();
     }
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test

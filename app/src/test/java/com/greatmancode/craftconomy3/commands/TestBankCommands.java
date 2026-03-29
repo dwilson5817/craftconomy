@@ -23,28 +23,24 @@ import com.greatmancode.craftconomy3.Common;
 import com.greatmancode.craftconomy3.TestInitializator;
 import com.greatmancode.craftconomy3.account.Account;
 import com.greatmancode.craftconomy3.commands.bank.*;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import java.util.logging.Level;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBankCommands {
 
     private static final String BANK_ACCOUNT = "testbankaccount39";
     private static final String TEST_USER = "testuser39";
     private static final String TEST_USER2 = "testuser40";
-    @Before
+    @BeforeEach
     public void setUp() {
         new TestInitializator();
         System.out.println("Initialized");
     }
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test

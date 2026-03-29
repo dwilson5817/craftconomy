@@ -20,21 +20,20 @@ package com.greatmancode.craftconomy3.currency;
 
 import com.greatmancode.craftconomy3.Common;
 import com.greatmancode.craftconomy3.TestInitializator;
-import junit.framework.TestCase;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestCurrency {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         new TestInitializator();
     }
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
 	//TODO: Null tests

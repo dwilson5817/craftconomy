@@ -21,22 +21,21 @@ package com.greatmancode.craftconomy3.groups;
 import com.greatmancode.craftconomy3.Common;
 import com.greatmancode.craftconomy3.TestInitializator;
 import com.greatmancode.tools.caller.unittest.UnitTestServerCaller;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestWorldGroups {
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		new TestInitializator();
 	}
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test

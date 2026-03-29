@@ -18,16 +18,15 @@
  */
 package com.greatmancode.tools;
 
-import java.io.File;
-import java.net.URISyntaxException;
-
 import com.greatmancode.tools.caller.unittest.UnitTestServerCaller;
 import com.greatmancode.tools.interfaces.UnitTestLoader;
 import com.greatmancode.tools.language.LanguageManager;
+import org.junit.jupiter.api.Test;
 
-import org.junit.Test;
+import java.io.File;
+import java.net.URISyntaxException;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class LanguageTest {
 	@Test

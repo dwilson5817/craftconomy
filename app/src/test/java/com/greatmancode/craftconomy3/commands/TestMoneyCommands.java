@@ -24,13 +24,11 @@ import com.greatmancode.craftconomy3.commands.money.BalanceCommand;
 import com.greatmancode.craftconomy3.commands.money.CreateCommand;
 import com.greatmancode.craftconomy3.commands.money.DeleteCommand;
 import com.greatmancode.craftconomy3.commands.money.GiveCommand;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Created by greatman on 2014-07-02.
@@ -40,12 +38,12 @@ public class TestMoneyCommands {
     private static final String TEST_USER = "testuser39";
     private static final String TEST_USER2 = "testuser40";
 
-    @Before
+    @BeforeEach
     public void setUp() {
         new TestInitializator();
     }
 
-    @After
+    @AfterEach
     public void close() { Common.getInstance().onDisable();};
 
     @Test
