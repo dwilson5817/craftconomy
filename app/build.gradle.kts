@@ -33,6 +33,7 @@ dependencies {
     // The full Spigot server with no shadowing.
     // Source: https://www.spigotmc.org/wiki/spigot-gradle/
     compileOnly("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
+    testImplementation("org.bukkit:bukkit:1.9.4-R0.1-SNAPSHOT")
 
     // Source: https://mvnrepository.com/artifact/com.zaxxer/HikariCP
     implementation("com.zaxxer:HikariCP:7.0.2")
@@ -50,6 +51,11 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
     testImplementation("com.github.MilkBowl:VaultAPI:1.7.1")
 
+    // Source: https://mvnrepository.com/artifact/org.reflections/reflections
+    testImplementation("org.reflections:reflections:0.10.2")
+
+    // Source: https://mvnrepository.com/artifact/com.h2database/h2
+    testImplementation("com.h2database:h2:2.4.240")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
