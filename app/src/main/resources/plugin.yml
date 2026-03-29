@@ -20,6 +20,7 @@
 name: Craftconomy3
 main: com.greatmancode.tools.interfaces.BukkitLoader
 version: ${version}
+api-version: 1.21
 author: Greatman
 softdepends: [MVdWPlaceholderAPI]
 commands:
