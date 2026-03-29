@@ -38,9 +38,9 @@ public class ConfigTable extends DatabaseTable {
 
     public final String selectEntry = "SELECT * FROM " + getPrefix() + TABLE_NAME + " WHERE "+NAME_FIELD+"=?";
 
-    public final String insertEntry = "INSERT INTO " + getPrefix() + TABLE_NAME + "("+NAME_FIELD+","+VALUE_FIELD+") VALUES(?,?)";
+    public final String insertEntry = "INSERT INTO " + getPrefix() + TABLE_NAME + "("+NAME_FIELD+",`"+VALUE_FIELD+"`) VALUES(?,?)";
 
-    public final String updateEntry = "UPDATE " + getPrefix() + TABLE_NAME + " SET "+VALUE_FIELD+"=? WHERE "+NAME_FIELD+"=?";
+    public final String updateEntry = "UPDATE " + getPrefix() + TABLE_NAME + " SET `"+VALUE_FIELD+"`=? WHERE "+NAME_FIELD+"=?";
 
     public ConfigTable(String prefix) {
         super(prefix);
