@@ -28,7 +28,6 @@ repositories {
     // This is needed for Vault API
     // Source: https://jitpack.io/
     maven("https://jitpack.io")
-
 }
 
 dependencies {
@@ -80,17 +79,22 @@ application {
     mainClass = "org.example.App"
 }
 
-val expandVersion = tasks.register<Copy>("expandVersion") {
-    from(project.file("src/main/resources")) {
-        exclude("config.yml")
-        exclude("loader.yml")
+val copyPluginYaml = tasks.register<Copy>("copyPluginYaml") {
+    from("src/main/resources") {
+        include("**/plugin.yml")
     }
-    expand("version" to project.version)
     into("build/resources/main")
+
+    expand("version" to project.version)
+}
+
+tasks.named<ProcessResources>("processResources") {
+    // Copied with copyPluginYaml task
+    exclude("**/plugin.yml")
 }
 
 tasks.named<ShadowJar>("shadowJar") {
-    dependsOn(expandVersion)
+    dependsOn(copyPluginYaml)
 
     archiveBaseName = rootProject.name
     archiveClassifier = ""
