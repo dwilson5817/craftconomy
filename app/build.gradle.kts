@@ -13,6 +13,15 @@ plugins {
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
+
+    // This is needed for CraftBukkit and Spigot.
+    // Source: https://www.spigotmc.org/wiki/spigot-gradle/
+    maven("https://hub.spigotmc.org/nexus/content/groups/public/")
+
+    // This is needed for Vault API
+    // Source: https://jitpack.io/
+    maven("https://jitpack.io")
+
 }
 
 dependencies {
@@ -21,8 +30,26 @@ dependencies {
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    // This dependency is used by the application.
-    implementation(libs.guava)
+    // The full Spigot server with no shadowing.
+    // Source: https://www.spigotmc.org/wiki/spigot-gradle/
+    compileOnly("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
+
+    // Source: https://mvnrepository.com/artifact/com.zaxxer/HikariCP
+    implementation("com.zaxxer:HikariCP:7.0.2")
+
+    // Source: https://projectlombok.org/setup/gradle
+    compileOnly("org.projectlombok:lombok:1.18.44")
+    annotationProcessor("org.projectlombok:lombok:1.18.44")
+    testCompileOnly("org.projectlombok:lombok:1.18.44")
+    testAnnotationProcessor("org.projectlombok:lombok:1.18.44")
+
+    // Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple
+    implementation("com.googlecode.json-simple:json-simple:1.1")
+
+    // Source: https://mvnrepository.com/artifact/com.github.MilkBowl/VaultAPI
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
+    testImplementation("com.github.MilkBowl:VaultAPI:1.7.1")
+
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
