@@ -62,7 +62,10 @@ dependencies {
     testImplementation("org.reflections:reflections:0.10.2")
 
     // Source: https://mvnrepository.com/artifact/com.h2database/h2
-    testImplementation("com.h2database:h2:2.4.240")
+    implementation("com.h2database:h2:2.4.240")
+
+    // Source: https://mariadb.com/docs/connectors/connectors-quickstart-guides/mariadb-connector-j-guide
+    implementation("org.mariadb.jdbc:mariadb-java-client:3.3.3")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

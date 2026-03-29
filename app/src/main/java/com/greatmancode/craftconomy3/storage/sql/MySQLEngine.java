@@ -33,10 +33,8 @@ public class MySQLEngine extends SQLStorageEngine {
     public MySQLEngine() {
         HikariConfig config = new HikariConfig();
         config.setMaximumPoolSize(Common.getInstance().getMainConfig().getInt("System.Database.Poolsize"));
-        config.setDataSourceClassName("com.mysql.jdbc.jdbc2.optional.MysqlDataSource");
-        config.addDataSourceProperty("serverName", Common.getInstance().getMainConfig().getString("System.Database.Address"));
-        config.addDataSourceProperty("port", Common.getInstance().getMainConfig().getString("System.Database.Port"));
-        config.addDataSourceProperty("databaseName", Common.getInstance().getMainConfig().getString("System.Database.Db"));
+        config.setDriverClassName("org.mariadb.jdbc.Driver");
+        config.setJdbcUrl("jdbc:mariadb://"+Common.getInstance().getMainConfig().getString("System.Database.Address")+":"+Common.getInstance().getMainConfig().getString("System.Database.Port")+"/"+Common.getInstance().getMainConfig().getString("System.Database.Db"));
         config.addDataSourceProperty("user", Common.getInstance().getMainConfig().getString("System.Database.Username"));
         config.addDataSourceProperty("password", Common.getInstance().getMainConfig().getString("System.Database.Password"));
         config.addDataSourceProperty("autoDeserialize", true);
