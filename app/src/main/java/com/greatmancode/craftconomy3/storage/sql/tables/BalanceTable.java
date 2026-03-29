@@ -29,7 +29,7 @@ public class BalanceTable extends DatabaseTable {
     public final String createTableMySQL = "CREATE TABLE IF NOT EXISTS " + getPrefix() + TABLE_NAME + " (" +
             "  `" + BALANCE_FIELD + "` double DEFAULT NULL," +
             "  `" + WORLD_NAME_FIELD + "` varchar(255)," +
-            "  `username_id` int(11)," +
+            "  `username_id` integer," +
             "  `" + CURRENCY_FIELD + "` varchar(50)," +
             "  PRIMARY KEY (" + WORLD_NAME_FIELD + ", username_id, currency_id)," +
             "  CONSTRAINT `"+getPrefix()+"fk_balance_account`" +
@@ -43,7 +43,7 @@ public class BalanceTable extends DatabaseTable {
     public final String createTableH2 = "CREATE TABLE IF NOT EXISTS " + getPrefix() + TABLE_NAME + " (" +
             "  `" + BALANCE_FIELD + "` double DEFAULT NULL," +
             "  `" + WORLD_NAME_FIELD + "` varchar(255)," +
-            "  `username_id` int(11)," +
+            "  `username_id` integer," +
             "  `" + CURRENCY_FIELD + "` varchar(50)," +
             "  PRIMARY KEY (" + WORLD_NAME_FIELD + ", username_id, currency_id)," +
             "    FOREIGN KEY (username_id)" +

@@ -22,8 +22,8 @@ public class LogTable extends DatabaseTable {
     public static final String TABLE_NAME = "log";
 
     public final String createTableMySQL = "CREATE TABLE IF NOT EXISTS `" + getPrefix() + TABLE_NAME + "` (" +
-            "  `id` int(11) NOT NULL AUTO_INCREMENT," +
-            "  `username_id` int(11) DEFAULT NULL," +
+            "  `id` integer NOT NULL AUTO_INCREMENT," +
+            "  `username_id` integer DEFAULT NULL," +
             "  `type` varchar(30)," +
             "  `cause` varchar(50)," +
             "  `causeReason` varchar(50)," +
@@ -37,8 +37,8 @@ public class LogTable extends DatabaseTable {
             ") ENGINE=InnoDB CHARSET=utf8;";
 
     public final String createTableH2 = "CREATE TABLE IF NOT EXISTS `" + getPrefix() + TABLE_NAME + "` (" +
-            "  `id` int(11) NOT NULL AUTO_INCREMENT," +
-            "  `username_id` int(11) DEFAULT NULL," +
+            "  `id` integer NOT NULL AUTO_INCREMENT," +
+            "  `username_id` integer DEFAULT NULL," +
             "  `type` varchar(30)," +
             "  `cause` varchar(50)," +
             "  `causeReason` varchar(50)," +

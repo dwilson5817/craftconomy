@@ -23,7 +23,7 @@ public class AccountTable extends DatabaseTable {
 
     public static final String TABLE_NAME = "account";
     public final String createTableMySQL = "CREATE TABLE IF NOT EXISTS `" + getPrefix() + TABLE_NAME + "` (" +
-            "  `id` int(11) NOT NULL AUTO_INCREMENT," +
+            "  `id` integer NOT NULL AUTO_INCREMENT," +
             "  `name` varchar(50)," +
             "  `infiniteMoney` boolean DEFAULT FALSE," +
             "  `uuid` varchar(36) UNIQUE," +

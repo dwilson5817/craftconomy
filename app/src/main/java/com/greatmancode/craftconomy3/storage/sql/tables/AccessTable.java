@@ -23,7 +23,7 @@ public class AccessTable extends DatabaseTable {
     public static final String TABLE_NAME = "acl";
 
     public final String createTableMySQL = "CREATE TABLE IF NOT EXISTS `" + getPrefix() + TABLE_NAME + "` (" +
-            "  `account_id` int(11) DEFAULT NULL," +
+            "  `account_id` integer DEFAULT NULL," +
             "  `playerName` varchar(16)," +
             "  `owner` BOOLEAN DEFAULT NULL," +
             "  `balance` BOOLEAN DEFAULT FALSE," +
@@ -35,7 +35,7 @@ public class AccessTable extends DatabaseTable {
             ") ENGINE=InnoDB CHARSET=utf8;";
 
     public final String createTableH2 = "CREATE TABLE IF NOT EXISTS `" + getPrefix() + TABLE_NAME + "` (" +
-            "  `account_id` int(11)," +
+            "  `account_id` integer," +
             "  `playerName` varchar(16)," +
             "  `owner` BOOLEAN DEFAULT NULL," +
             "  `balance` BOOLEAN DEFAULT FALSE," +
