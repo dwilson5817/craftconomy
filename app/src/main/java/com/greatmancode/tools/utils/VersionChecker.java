@@ -32,6 +32,7 @@ import java.util.logging.Logger;
  *
  * @deprecated
  */
+@Deprecated
 public class VersionChecker {
     private boolean oldVersion = false;
     private int newVersion = 0;
@@ -43,6 +44,7 @@ public class VersionChecker {
      * @param currentVersion The current plugin version.
      * @deprecated
      */
+    @Deprecated
     public VersionChecker(String jobName, String currentVersion) {
         if (currentVersion.contains("unknown-unknown-unknown")) {
             Logger.getLogger(this.getClass().getName()).log(Level.WARNING, "You are running a self-built version! Be sure that you check on the website if there's a new version!");
