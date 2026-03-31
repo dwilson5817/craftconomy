@@ -944,7 +944,7 @@ public class Common implements com.greatmancode.tools.interfaces.Common {
         mainConfig.setValue("System.QuickSetup.StartBalance", 100.0);
         mainConfig.setValue("System.QuickSetup.PriceBank", 200.0);
         mainConfig.setValue("System.QuickSetup.DisplayMode", "long");
-        mainConfig.setValue("System.CheckNewVersion", true);
+        mainConfig.setValue("System.CheckNewVersion", false);
         mainConfig.setValue("System.Case-sentitive", false);
         mainConfig.setValue("System.CreateOnLogin", false);
         mainConfig.setValue("System.Logging.Enabled", false);
