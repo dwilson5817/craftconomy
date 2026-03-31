@@ -13,6 +13,9 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
 
+    // Code coverage
+    jacoco
+
     // Source: https://gradleup.com/shadow/getting-started/
     id("com.gradleup.shadow") version "9.4.1"
 }
@@ -107,4 +110,17 @@ tasks.named<ShadowJar>("shadowJar") {
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+
+    // Run code coverage after the tests
+    finalizedBy(tasks.named("jacocoTestReport"))
+}
+
+tasks.named<JacocoReport>("jacocoTestReport") {
+    dependsOn(tasks.named("test"))
+    reports {
+        // The XML report with be reported to GitLab
+        xml.required = true
+        // Get a human-readable version of the report
+        html.required = true
+    }
 }
