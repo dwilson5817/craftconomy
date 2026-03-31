@@ -13,7 +13,7 @@ cache:
   key: "$CI_COMMIT_REF_SLUG"
   paths:
     - .gradle/caches
-    - .gradle/wrapper
+    - gradle/wrapper/dists
 
 build:
   stage: build
@@ -23,10 +23,10 @@ build:
   artifacts:
     name: "$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA"
     paths:
-      - build/libs/*.jar
+      - app/build/libs/*.jar
     exclude:
-      - build/libs/*-sources.jar
-      - build/libs/*-javadoc.jar
+      - app/build/libs/*-sources.jar
+      - app/build/libs/*-javadoc.jar
     expire_in: 7 days
   rules:
     - if: $CI_COMMIT_BRANCH
@@ -41,9 +41,9 @@ test:
   artifacts:
     when: always
     reports:
-      junit: build/test-results/test/*.xml
+      junit: app/build/test-results/test/*.xml
     paths:
-      - build/reports/tests/
+      - app/build/reports/tests/
     expire_in: 7 days
   rules:
     - if: $CI_COMMIT_BRANCH
@@ -58,10 +58,10 @@ deploy:
   artifacts:
     name: "$CI_PROJECT_NAME-$CI_COMMIT_TAG"
     paths:
-      - build/libs/*.jar
+      - app/build/libs/*.jar
     exclude:
-      - build/libs/*-sources.jar
-      - build/libs/*-javadoc.jar
+      - app/build/libs/*-sources.jar
+      - app/build/libs/*-javadoc.jar
     expire_in: 90 days
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
