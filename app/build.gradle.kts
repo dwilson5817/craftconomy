@@ -93,6 +93,10 @@ tasks.named<ProcessResources>("processResources") {
     exclude("**/plugin.yml")
 }
 
+tasks.named<Jar>("jar") {
+    dependsOn(copyPluginYaml)
+}
+
 tasks.named<ShadowJar>("shadowJar") {
     dependsOn(copyPluginYaml)
 
