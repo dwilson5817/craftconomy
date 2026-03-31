@@ -123,4 +123,23 @@ tasks.named<JacocoReport>("jacocoTestReport") {
         // Get a human-readable version of the report
         html.required = true
     }
+
+    doLast {
+        val report = reports.xml.outputLocation.asFile.get()
+        val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance().apply {
+            setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
+        }.newDocumentBuilder().parse(report)
+        val counters = doc.getElementsByTagName("counter")
+        for (i in 0 until counters.length) {
+            val counter = counters.item(i) as org.w3c.dom.Element
+            if (counter.getAttribute("type") == "INSTRUCTION" && counter.parentNode.nodeName == "report") {
+                val missed = counter.getAttribute("missed").toLong()
+                val covered = counter.getAttribute("covered").toLong()
+                val total = missed + covered
+                val pct = if (total > 0) (covered * 100 / total) else 0
+                println("Total: $pct%")
+                break
+            }
+        }
+    }
 }
