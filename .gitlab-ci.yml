@@ -13,7 +13,7 @@ cache:
   key: "$CI_COMMIT_REF_SLUG"
   paths:
     - .gradle/caches
-    - gradle/wrapper/dists
+    - .gradle/wrapper/dists
 
 build:
   stage: build
